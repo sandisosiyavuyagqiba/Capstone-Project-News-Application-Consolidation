@@ -1,13 +1,8 @@
-"""
-Core content models: Publisher, Article, Newsletter.
+"""Core models for publishers, articles, and newsletters.
 
-Normalisation notes:
-- Publisher <-> editors/journalists is many-to-many (an editor/journalist
-  can work with more than one publication, a publication has many staff).
-- An Article belongs to at most one Publisher (nullable) OR is fully
-  independent (publisher = None), and always has exactly one author.
-- Newsletter <-> Article is many-to-many (a curated collection of
-  articles); a newsletter always has exactly one author.
+Publishers can have many editors and journalists, while staff members can
+work for more than one publisher. An article can belong to one publisher or
+be independent, and newsletters can contain many articles.
 """
 
 from django.conf import settings
