@@ -1,15 +1,8 @@
-"""
-Creates the Reader, Editor, and Journalist groups and assigns them the
-model-level permissions described in the project brief:
+"""Create the Reader, Editor, and Journalist groups and their permissions.
 
-    Reader     - can only view articles and newsletters
-    Editor     - can view, update, and delete articles and newsletters
-    Journalist - can create, view, update, and delete articles and
-                 newsletters
-
-Run once after migrating:
-
-    python manage.py create_roles
+Readers can view articles and newsletters. Editors can view, update, and
+delete them. Journalists can create, view, update, and delete them. Run
+``python manage.py create_roles`` after applying migrations.
 """
 
 from django.contrib.auth.models import Group, Permission
@@ -20,9 +13,12 @@ from news.models import Article, Newsletter
 
 
 class Command(BaseCommand):
+    """Create or update the three application roles and their permissions."""
+
     help = 'Create the Reader, Editor, and Journalist groups with their permissions.'
 
     def handle(self, *args, **options):
+        """Create the groups and assign their article/newsletter permissions."""
         article_ct = ContentType.objects.get_for_model(Article)
         newsletter_ct = ContentType.objects.get_for_model(Newsletter)
 

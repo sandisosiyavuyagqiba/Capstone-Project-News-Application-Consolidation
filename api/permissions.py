@@ -11,6 +11,8 @@ from rest_framework import permissions
 
 
 class IsJournalist(permissions.BasePermission):
+    """Allow access only to authenticated journalists."""
+
     message = 'Only journalists may perform this action.'
 
     def has_permission(self, request, view):
@@ -18,6 +20,8 @@ class IsJournalist(permissions.BasePermission):
 
 
 class IsEditor(permissions.BasePermission):
+    """Allow access only to authenticated editors."""
+
     message = 'Only editors may perform this action.'
 
     def has_permission(self, request, view):
@@ -25,6 +29,8 @@ class IsEditor(permissions.BasePermission):
 
 
 class IsEditorOrJournalist(permissions.BasePermission):
+    """Allow access only to authenticated editors or journalists."""
+
     message = 'Only editors or journalists may perform this action.'
 
     def has_permission(self, request, view):
