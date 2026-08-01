@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Approve Article{% endblock %}
+{% block content %}
+<h1>Approve "{{ article.title }}"?</h1>
+<p>{{ article.content|linebreaks }}</p>
+<p>Approving will email subscribers and log the article to <code>/api/approved/</code>.</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Approve &amp; Publish</button>
+</form>
+{% endblock %}

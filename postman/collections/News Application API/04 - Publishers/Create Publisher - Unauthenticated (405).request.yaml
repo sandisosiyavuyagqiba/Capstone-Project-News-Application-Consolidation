@@ -1,0 +1,18 @@
+$kind: http-request
+name: 'Create Publisher - Unauthenticated (405)'
+method: POST
+url: 'http://127.0.0.1:8000/api/publishers/'
+order: 3000
+body:
+  type: json
+  content: |-
+    {
+      "name": "Test Publisher"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 401 or 405", function () {
+          pm.expect(pm.response.code).to.be.oneOf([401, 405]);
+      });

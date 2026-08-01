@@ -1,0 +1,23 @@
+$kind: http-request
+name: 'Create Newsletter - Reader (403)'
+method: POST
+url: 'http://127.0.0.1:8000/api/newsletters/'
+order: 4000
+headers:
+  - key: Authorization
+    value: 'Token {{readerToken}}'
+body:
+  type: json
+  content: |-
+    {
+      "title": "Should Fail",
+      "description": "readers cannot create",
+      "articles": []
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 403", function () {
+          pm.response.to.have.status(403);
+      });

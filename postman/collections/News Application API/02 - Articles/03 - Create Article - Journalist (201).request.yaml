@@ -1,0 +1,37 @@
+$kind: http-request
+name: 'Create Article - Journalist (201)'
+method: POST
+url: 'http://127.0.0.1:8000/api/articles/'
+order: 3000
+headers:
+  - key: Authorization
+    value: 'Token {{journoToken}}'
+body:
+  type: urlencoded
+  content:
+    - key: title
+      value: API Test Article
+    - key: content
+      value: Hello from Postman
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Response has id, title, content", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('id');
+          pm.expect(jsonData).to.have.property('title');
+          pm.expect(jsonData).to.have.property('content');
+      });
+      pm.test("Title equals 'API Test Article'", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.title).to.eql('API Test Article');
+      });
+      pm.test("approved is false (new articles are not approved)", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.approved).to.be.false;
+      });
+      pm.collectionVariables.set("createdArticleId", pm.response.json().id);

@@ -1,0 +1,15 @@
+$kind: http-request
+name: 'Delete Article - Journalist'
+method: DELETE
+url: 'http://127.0.0.1:8000/api/articles/{{createdArticleId}}/'
+order: 9000
+headers:
+  - key: Authorization
+    value: 'Token {{journoToken}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 204", function () {
+          pm.response.to.have.status(204);
+      });

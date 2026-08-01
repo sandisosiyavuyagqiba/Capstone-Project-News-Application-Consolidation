@@ -1,0 +1,48 @@
+### Get a token for the journalist
+POST http://127.0.0.1:8000/api/token/
+Content-Type: application/x-www-form-urlencoded
+
+username=bob_journo&password=pass12345
+
+### Get a token for the reader
+POST http://127.0.0.1:8000/api/token/
+Content-Type: application/x-www-form-urlencoded
+
+username=alice_reader&password=pass12345
+
+### Get a token for the editor
+POST http://127.0.0.1:8000/api/token/
+Content-Type: application/x-www-form-urlencoded
+
+username=carla_editor&password=pass12345
+
+### Store all three tokens here once you have them
+@journoToken = 54dba91e710d5491f5c7cf16f3b8bece853361bc
+@readerToken = 2d107c5eb65dc397ad221c679527e94f60ce10f3
+@editorToken = 01cb5c3fa3d111b914c0ac9efbb54d1847e7698b
+
+### List approved articles
+GET http://127.0.0.1:8000/api/articles/
+Authorization: Token {{journoToken}}
+
+### Create an article as the journalist
+POST http://127.0.0.1:8000/api/articles/
+Authorization: Token {{journoToken}}
+Content-Type: application/x-www-form-urlencoded
+
+title=API Test Article&content=Hello from VS Code
+
+### Try the same as a reader — expect 403
+POST http://127.0.0.1:8000/api/articles/
+Authorization: Token {{readerToken}}
+Content-Type: application/x-www-form-urlencoded
+
+title=Should fail&content=readers cannot post
+
+### Approve article 1 as editor
+POST http://127.0.0.1:8000/api/articles/10/approve/
+Authorization: Token {{editorToken}}
+
+### Check the internal syndication log
+GET http://127.0.0.1:8000/api/approved/
+Authorization: Token {{editorToken}}

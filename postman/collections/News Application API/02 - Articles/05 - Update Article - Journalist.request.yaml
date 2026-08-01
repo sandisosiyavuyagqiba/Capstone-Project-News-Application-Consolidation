@@ -1,0 +1,26 @@
+$kind: http-request
+name: 'Update Article - Journalist'
+method: PUT
+url: 'http://127.0.0.1:8000/api/articles/{{createdArticleId}}/'
+order: 5000
+headers:
+  - key: Authorization
+    value: 'Token {{journoToken}}'
+body:
+  type: json
+  content: |-
+    {
+      "title": "Updated Title",
+      "content": "Updated content"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Title equals 'Updated Title'", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.title).to.eql('Updated Title');
+      });

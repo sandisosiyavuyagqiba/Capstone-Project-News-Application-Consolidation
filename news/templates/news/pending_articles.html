@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Pending Approval{% endblock %}
+{% block content %}
+<h1>Articles Awaiting Approval</h1>
+{% for article in articles %}
+  <div class="article-card">
+    <h3>{{ article.title }}</h3>
+    <p class="meta">By {{ article.author|default:"Unknown" }}
+      {% if article.publisher %} for {{ article.publisher }}{% endif %}</p>
+    <p>{{ article.content|truncatewords:30 }}</p>
+    <a class="btn" href="{% url 'approve-article' article.pk %}">Review &amp; Approve</a>
+  </div>
+{% empty %}
+  <p>Nothing pending. Nice and tidy.</p>
+{% endfor %}
+{% endblock %}

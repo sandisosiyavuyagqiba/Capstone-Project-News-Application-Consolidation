@@ -1,0 +1,12 @@
+$kind: http-request
+name: 'List Approved Log - Unauthenticated (401)'
+method: GET
+url: 'http://127.0.0.1:8000/api/approved/'
+order: 2000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 401", function () {
+          pm.response.to.have.status(401);
+      });

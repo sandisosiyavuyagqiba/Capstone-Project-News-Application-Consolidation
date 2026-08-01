@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<h1>{{ article.title }}</h1>
+<p class="meta">
+  By {{ article.author|default:"Unknown" }}
+  {% if article.publisher %} for {{ article.publisher }}{% endif %}
+  &middot; {{ article.created_at|date:"d M Y" }}
+  &middot; <span class="badge {% if article.approved %}badge-approved{% else %}badge-pending{% endif %}">
+    {% if article.approved %}Approved{% else %}Pending{% endif %}
+  </span>
+</p>
+<p>{{ article.content|linebreaks }}</p>
+
+{% if perms.news.change_article %}
+  <a class="btn" href="{% url 'article-update' article.pk %}">Edit</a>
+{% endif %}
+{% if perms.news.delete_article %}
+  <a class="btn btn-danger" href="{% url 'article-delete' article.pk %}">Delete</a>
+{% endif %}
+{% endblock %}

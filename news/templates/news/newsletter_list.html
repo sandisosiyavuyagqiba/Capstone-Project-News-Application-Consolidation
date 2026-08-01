@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Newsletters{% endblock %}
+{% block content %}
+<h1>Newsletters</h1>
+{% if perms.news.add_newsletter %}
+  <p><a class="btn" href="{% url 'newsletter-create' %}">New Newsletter</a></p>
+{% endif %}
+{% for newsletter in newsletters %}
+  <div class="newsletter-card">
+    <h3>{{ newsletter.title }}</h3>
+    <p class="meta">By {{ newsletter.author|default:"Unknown" }} &middot; {{ newsletter.created_at|date:"d M Y" }}</p>
+    <p>{{ newsletter.description }}</p>
+    <ul>
+      {% for article in newsletter.articles.all %}
+        <li><a href="{% url 'article-detail' article.pk %}">{{ article.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+{% empty %}
+  <p>No newsletters yet.</p>
+{% endfor %}
+{% endblock %}

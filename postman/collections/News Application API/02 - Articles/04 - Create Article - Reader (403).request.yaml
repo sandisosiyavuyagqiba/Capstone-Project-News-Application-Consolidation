@@ -1,0 +1,26 @@
+$kind: http-request
+name: 'Create Article - Reader (403)'
+method: POST
+url: 'http://127.0.0.1:8000/api/articles/'
+order: 4000
+headers:
+  - key: Authorization
+    value: 'Token {{readerToken}}'
+body:
+  type: urlencoded
+  content:
+    - key: title
+      value: Should Fail
+    - key: content
+      value: readers cannot post
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 403", function () {
+          pm.response.to.have.status(403);
+      });
+      pm.test("Response body contains error message", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.hasOwnProperty('detail') || jsonData.hasOwnProperty('error')).to.be.true;
+      });

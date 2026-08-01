@@ -1,0 +1,28 @@
+$kind: http-request
+name: 'List Approved Log - Editor'
+method: GET
+url: 'http://127.0.0.1:8000/api/approved/'
+order: 1000
+headers:
+  - key: Authorization
+    value: 'Token {{editorToken}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response is array or has results key", function () {
+          var jsonData = pm.response.json();
+          pm.expect(Array.isArray(jsonData) || jsonData.hasOwnProperty('results')).to.be.true;
+      });
+      pm.test("Each item has id, article_id, title", function () {
+          var jsonData = pm.response.json();
+          var items = Array.isArray(jsonData) ? jsonData : jsonData.results;
+          items.forEach(function(item) {
+              pm.expect(item).to.have.property('id');
+              pm.expect(item).to.have.property('article_id');
+              pm.expect(item).to.have.property('title');
+          });
+      });

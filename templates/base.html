@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}News Application{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+        nav a { margin-right: 1rem; text-decoration: none; color: #0b5fa5; }
+        nav { border-bottom: 1px solid #ddd; padding-bottom: .75rem; margin-bottom: 1.5rem; }
+        .article-card, .newsletter-card { border: 1px solid #e2e2e2; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+        .meta { color: #777; font-size: .85rem; }
+        .badge { display: inline-block; padding: .1rem .5rem; border-radius: 4px; font-size: .75rem; }
+        .badge-pending { background: #fdecea; color: #b3261e; }
+        .badge-approved { background: #e6f4ea; color: #1e7e34; }
+        form p { margin: .5rem 0; }
+        button, .btn { background: #0b5fa5; color: white; border: none; padding: .5rem 1rem; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-danger { background: #b3261e; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="{% url 'article-list' %}">Articles</a>
+    <a href="{% url 'newsletter-list' %}">Newsletters</a>
+    {% if user.is_authenticated %}
+        {% if perms.news.add_article %}<a href="{% url 'article-create' %}">New Article</a>{% endif %}
+        {% if perms.news.change_article %}<a href="{% url 'pending-articles' %}">Pending Approval</a>{% endif %}
+        <span class="meta">{{ user.username }} ({{ user.get_role_display }})</span>
+        <a href="{% url 'logout' %}">Logout</a>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+</nav>
+{% if messages %}
+  {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+{% endif %}
+{% block content %}{% endblock %}
+</body>
+</html>

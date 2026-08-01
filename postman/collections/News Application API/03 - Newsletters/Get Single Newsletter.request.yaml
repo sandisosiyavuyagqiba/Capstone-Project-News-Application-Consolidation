@@ -1,0 +1,21 @@
+$kind: http-request
+name: 'Get Single Newsletter'
+method: GET
+url: 'http://127.0.0.1:8000/api/newsletters/{{createdNewsletterId}}/'
+order: 3000
+headers:
+  - key: Authorization
+    value: 'Token {{journoToken}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response has id, title, description", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('id');
+          pm.expect(jsonData).to.have.property('title');
+          pm.expect(jsonData).to.have.property('description');
+      });

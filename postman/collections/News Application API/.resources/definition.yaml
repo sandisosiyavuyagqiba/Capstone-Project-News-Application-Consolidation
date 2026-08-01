@@ -1,0 +1,9 @@
+$kind: collection
+name: News Application API
+description: "Complete test suite for the Django REST Framework News Application. Covers authentication, articles (CRUD + approval), newsletters, publishers, and the approved article log. Uses Token-based authentication with three roles: journalist, reader, and editor."
+variables:
+  journoToken: ""
+  readerToken: ""
+  editorToken: ""
+  createdArticleId: ""
+  createdNewsletterId: ""

@@ -1,0 +1,24 @@
+$kind: http-request
+name: 'Get Token - Reader'
+method: POST
+url: 'http://127.0.0.1:8000/api/token/'
+order: 2000
+body:
+  type: urlencoded
+  content:
+    - key: username
+      value: alice_reader
+    - key: password
+      value: pass12345
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Response has token", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('token');
+      });
+      pm.collectionVariables.set("readerToken", pm.response.json().token);

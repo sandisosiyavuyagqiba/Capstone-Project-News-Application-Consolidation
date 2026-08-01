@@ -1,0 +1,15 @@
+$kind: http-request
+name: 'Approve Article - Reader (403)'
+method: POST
+url: 'http://127.0.0.1:8000/api/articles/{{createdArticleId}}/approve/'
+order: 7000
+headers:
+  - key: Authorization
+    value: 'Token {{readerToken}}'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 403", function () {
+          pm.response.to.have.status(403);
+      });

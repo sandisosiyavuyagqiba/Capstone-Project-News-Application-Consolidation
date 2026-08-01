@@ -1,0 +1,29 @@
+$kind: http-request
+name: 'Create Newsletter - Journalist'
+method: POST
+url: 'http://127.0.0.1:8000/api/newsletters/'
+order: 2000
+headers:
+  - key: Authorization
+    value: 'Token {{journoToken}}'
+body:
+  type: json
+  content: |-
+    {
+      "title": "Test Newsletter",
+      "description": "A test newsletter",
+      "articles": []
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test("Response has id and title", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('id');
+          pm.expect(jsonData).to.have.property('title');
+      });
+      pm.collectionVariables.set("createdNewsletterId", pm.response.json().id);
