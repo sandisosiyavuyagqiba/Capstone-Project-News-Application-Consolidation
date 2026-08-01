@@ -14,15 +14,11 @@ from api.serializers import (
 
 
 class ArticleViewSet(viewsets.ModelViewSet):
-    """
-    GET    /api/articles/              -> all approved articles
-    GET    /api/articles/subscribed/   -> approved articles from the
-                                           reader's subscribed
-                                           publishers/journalists
-    GET    /api/articles/<id>/         -> a single article
-    POST   /api/articles/              -> create (journalists only)
-    PUT    /api/articles/<id>/         -> update (editors/journalists)
-    DELETE /api/articles/<id>/         -> delete (editors/journalists)
+    """Provide the article API endpoints.
+
+    The API lists approved articles, lets readers view one article or their
+    subscribed feed, and lets authorised journalists and editors manage
+    article records.
     """
     serializer_class = ArticleSerializer
     permission_classes = [ArticlePermission]

@@ -1,16 +1,8 @@
-"""
-Front-end views for the News Application.
+"""Front-end views for the News Application.
 
-Access control:
-- Anyone logged in can view approved articles and newsletters (Reader
-  permission set).
-- Journalists can create articles/newsletters (Journalist permission set).
-- Editors review the pending queue and approve/reject articles, and can
-  update/delete articles and newsletters (Editor permission set).
-
-Django's built-in permission system (`user.has_perm(...)`) is used
-throughout rather than checking `role` directly, since permissions are what
-was actually assigned to each group in `create_roles`.
+Logged-in users can view approved content. Journalists can create articles
+and newsletters, and editors can review pending articles and manage content.
+The views use Django permissions created by the ``create_roles`` command.
 """
 
 from django.contrib.auth.decorators import login_required, permission_required
