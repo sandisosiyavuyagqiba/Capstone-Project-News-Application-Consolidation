@@ -26,7 +26,9 @@ SECRET_KEY = os.environ.get(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+ALLOWED_HOSTS = os.environ.get(
+    'DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1'
+).split(',')
 
 
 # ---------------------------------------------------------------------------
@@ -82,22 +84,35 @@ WSGI_APPLICATION = 'news_project.wsgi.application'
 
 
 # ---------------------------------------------------------------------------
-# Database - MariaDB (via mysqlclient)
+# Database
 # ---------------------------------------------------------------------------
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.environ.get('DB_NAME', 'news_application'),
-        'USER': os.environ.get('DB_USER', 'news_user'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', 'change-me'),
-        'HOST': os.environ.get('DB_HOST', 'localhost'),
-        'PORT': os.environ.get('DB_PORT', '3306'),
-        'OPTIONS': {
-            'charset': 'utf8mb4',
-            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-        },
+# MariaDB is the normal application database. SQLite is used for automated
+# tests and the self-contained Docker demonstration, where a MariaDB server
+# may not be available.
+USE_SQLITE = IS_TESTING or os.environ.get('USE_SQLITE', 'False') == 'True'
+
+if USE_SQLITE:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': os.environ.get('DB_NAME', 'news_application'),
+            'USER': os.environ.get('DB_USER', 'news_user'),
+            'PASSWORD': os.environ.get('DB_PASSWORD', 'change-me'),
+            'HOST': os.environ.get('DB_HOST', 'localhost'),
+            'PORT': os.environ.get('DB_PORT', '3306'),
+            'OPTIONS': {
+                'charset': 'utf8mb4',
+                'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+            },
+        }
+    }
 
 
 # ---------------------------------------------------------------------------
