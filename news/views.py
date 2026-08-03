@@ -6,6 +6,7 @@ The views use Django permissions created by the ``create_roles`` command.
 """
 
 from django.contrib.auth.decorators import login_required, permission_required
+from django.contrib.auth.views import LoginView
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
@@ -13,6 +14,16 @@ from django.urls import reverse_lazy
 
 from news.forms import ArticleForm, NewsletterForm
 from news.models import Article, Newsletter
+
+
+class SiteLoginView(LoginView):
+    """Log users in and return them to the template-based article list."""
+
+    template_name = 'news/login.html'
+
+    def get_success_url(self):
+        """Prevent a previous API URL from becoming the page shown after login."""
+        return reverse_lazy('article-list')
 
 
 class ArticleListView(LoginRequiredMixin, ListView):

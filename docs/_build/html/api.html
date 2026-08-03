@@ -143,16 +143,10 @@ which is handy for demoing/verifying the integration works.</p>
 <dt class="sig sig-object py" id="api.views.ArticleViewSet">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">api.views.</span></span><span class="sig-name descname"><span class="pre">ArticleViewSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/api/views.html#ArticleViewSet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#api.views.ArticleViewSet" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ModelViewSet</span></code></p>
-<p>GET    /api/articles/              -&gt; all approved articles
-GET    /api/articles/subscribed/   -&gt; approved articles from the</p>
-<blockquote>
-<div><p>reader’s subscribed
-publishers/journalists</p>
-</div></blockquote>
-<p>GET    /api/articles/&lt;id&gt;/         -&gt; a single article
-POST   /api/articles/              -&gt; create (journalists only)
-PUT    /api/articles/&lt;id&gt;/         -&gt; update (editors/journalists)
-DELETE /api/articles/&lt;id&gt;/         -&gt; delete (editors/journalists)</p>
+<p>Provide the article API endpoints.</p>
+<p>The API lists approved articles, lets readers view one article or their
+subscribed feed, and lets authorised journalists and editors manage
+article records.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="api.views.ArticleViewSet.approve">
 <span class="sig-name descname"><span class="pre">approve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">request</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pk</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/api/views.html#ArticleViewSet.approve"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#api.views.ArticleViewSet.approve" title="Link to this definition">¶</a></dt>

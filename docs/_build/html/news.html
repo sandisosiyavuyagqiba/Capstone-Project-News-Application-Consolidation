@@ -37,18 +37,10 @@
 <h1>News App<a class="headerlink" href="#news-app" title="Link to this heading">¶</a></h1>
 <section id="module-news.models">
 <span id="models"></span><h2>Models<a class="headerlink" href="#module-news.models" title="Link to this heading">¶</a></h2>
-<p>Core content models: Publisher, Article, Newsletter.</p>
-<p>Normalisation notes:
-- Publisher &lt;-&gt; editors/journalists is many-to-many (an editor/journalist</p>
-<blockquote>
-<div><p>can work with more than one publication, a publication has many staff).</p>
-</div></blockquote>
-<ul class="simple">
-<li><p>An Article belongs to at most one Publisher (nullable) OR is fully
-independent (publisher = None), and always has exactly one author.</p></li>
-<li><p>Newsletter &lt;-&gt; Article is many-to-many (a curated collection of
-articles); a newsletter always has exactly one author.</p></li>
-</ul>
+<p>Core models for publishers, articles, and newsletters.</p>
+<p>Publishers can have many editors and journalists, while staff members can
+work for more than one publisher. An article can belong to one publisher or
+be independent, and newsletters can contain many articles.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.models.Article">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.models.</span></span><span class="sig-name descname"><span class="pre">Article</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">content</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">author</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">publisher</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">created_at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">approved</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/models.html#Article"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.models.Article" title="Link to this definition">¶</a></dt>
@@ -146,19 +138,9 @@ have a special-case association with the field defined by NON_FIELD_ERRORS.</p>
 <section id="module-news.views">
 <span id="website-views"></span><h2>Website views<a class="headerlink" href="#module-news.views" title="Link to this heading">¶</a></h2>
 <p>Front-end views for the News Application.</p>
-<p>Access control:
-- Anyone logged in can view approved articles and newsletters (Reader</p>
-<blockquote>
-<div><p>permission set).</p>
-</div></blockquote>
-<ul class="simple">
-<li><p>Journalists can create articles/newsletters (Journalist permission set).</p></li>
-<li><p>Editors review the pending queue and approve/reject articles, and can
-update/delete articles and newsletters (Editor permission set).</p></li>
-</ul>
-<p>Django’s built-in permission system (<cite>user.has_perm(…)</cite>) is used
-throughout rather than checking <cite>role</cite> directly, since permissions are what
-was actually assigned to each group in <cite>create_roles</cite>.</p>
+<p>Logged-in users can view approved content. Journalists can create articles
+and newsletters, and editors can review pending articles and manage content.
+The views use Django permissions created by the <code class="docutils literal notranslate"><span class="pre">create_roles</span></code> command.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="news.views.ArticleCreateView">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">ArticleCreateView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/views.html#ArticleCreateView"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.ArticleCreateView" title="Link to this definition">¶</a></dt>
@@ -288,6 +270,19 @@ was actually assigned to each group in <cite>create_roles</cite>.</p>
 <dt class="sig sig-object py" id="news.views.NewsletterListView.model">
 <span class="sig-name descname"><span class="pre">model</span></span><a class="headerlink" href="#news.views.NewsletterListView.model" title="Link to this definition">¶</a></dt>
 <dd><p>alias of <a class="reference internal" href="#news.models.Newsletter" title="news.models.Newsletter"><code class="xref py py-class docutils literal notranslate"><span class="pre">Newsletter</span></code></a></p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="news.views.SiteLoginView">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">news.views.</span></span><span class="sig-name descname"><span class="pre">SiteLoginView</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/views.html#SiteLoginView"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.SiteLoginView" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">LoginView</span></code></p>
+<p>Log users in and return them to the template-based article list.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="news.views.SiteLoginView.get_success_url">
+<span class="sig-name descname"><span class="pre">get_success_url</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/news/views.html#SiteLoginView.get_success_url"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#news.views.SiteLoginView.get_success_url" title="Link to this definition">¶</a></dt>
+<dd><p>Prevent a previous API URL from becoming the page shown after login.</p>
 </dd></dl>
 
 </dd></dl>

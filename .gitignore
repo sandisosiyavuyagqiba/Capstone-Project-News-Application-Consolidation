@@ -8,7 +8,10 @@ venv/
 env/
 
 # Environment variables and local databases
+# Keep the real .env private. The safe .env.example template is committed.
 .env
+.env.*
+!.env.example
 db.sqlite3
 
 # Django generated files
