@@ -156,3 +156,10 @@ open _build/html/index.html
 - **Reader:** views approved articles and newsletters.
 - **Journalist:** creates articles and newsletters.
 - **Editor:** reviews, approves, updates, and deletes content.
+```
+
+## Roles
+
+- **Reader:** views approved articles and newsletters.
+- **Journalist:** creates articles and newsletters.
+- **Editor:** reviews, approves, updates, and deletes content.
