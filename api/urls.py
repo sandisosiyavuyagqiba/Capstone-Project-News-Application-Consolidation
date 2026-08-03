@@ -4,6 +4,8 @@ from rest_framework.routers import DefaultRouter
 
 from api.views import ArticleViewSet, NewsletterViewSet, PublisherViewSet, ApprovedArticleLogView
 
+app_name = 'api'
+
 router = DefaultRouter()
 router.register('articles', ArticleViewSet, basename='article')
 router.register('newsletters', NewsletterViewSet, basename='newsletter')

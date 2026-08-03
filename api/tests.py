@@ -72,19 +72,19 @@ class BaseAPITestCase(APITestCase):
 class AuthenticationTests(BaseAPITestCase):
 
     def test_unauthenticated_request_is_rejected(self):
-        url = reverse('article-list')
+        url = reverse('api:article-list')
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
     def test_token_login_returns_token(self):
-        url = reverse('api-token-auth')
+        url = reverse('api:api-token-auth')
         response = self.client.post(url, {'username': 'reader1', 'password': 'pw12345'})
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertIn('token', response.data)
 
     def test_authenticated_reader_can_list_approved_articles(self):
         self.auth_as(self.reader)
-        response = self.client.get(reverse('article-list'))
+        response = self.client.get(reverse('api:article-list'))
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         titles = [a['title'] for a in response.data['results']] if 'results' in response.data else [a['title'] for a in response.data]
         self.assertIn('Approved piece', titles)
@@ -121,7 +121,7 @@ class ArticleCreateTests(BaseAPITestCase):
 
     def test_journalist_can_create_article(self):
         self.auth_as(self.journalist)
-        response = self.client.post(reverse('article-list'), {
+        response = self.client.post(reverse('api:article-list'), {
             'title': 'Brand new article',
             'content': 'Fresh off the press.',
         })
@@ -132,7 +132,7 @@ class ArticleCreateTests(BaseAPITestCase):
 
     def test_reader_cannot_create_article(self):
         self.auth_as(self.reader)
-        response = self.client.post(reverse('article-list'), {
+        response = self.client.post(reverse('api:article-list'), {
             'title': 'Should fail',
             'content': 'Readers cannot post.',
         })
@@ -140,7 +140,7 @@ class ArticleCreateTests(BaseAPITestCase):
 
     def test_editor_cannot_create_article(self):
         self.auth_as(self.editor)
-        response = self.client.post(reverse('article-list'), {
+        response = self.client.post(reverse('api:article-list'), {
             'title': 'Should also fail',
             'content': 'Editors approve, they do not author.',
         })
@@ -151,20 +151,20 @@ class ArticleApproveDeleteTests(BaseAPITestCase):
 
     def test_editor_can_delete_any_article(self):
         self.auth_as(self.editor)
-        url = reverse('article-detail', args=[self.pending_article.pk])
+        url = reverse('api:article-detail', args=[self.pending_article.pk])
         response = self.client.delete(url)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertFalse(Article.objects.filter(pk=self.pending_article.pk).exists())
 
     def test_journalist_cannot_delete_others_article(self):
         self.auth_as(self.journalist)  # article authored by other_journalist
-        url = reverse('article-detail', args=[self.pending_article.pk])
+        url = reverse('api:article-detail', args=[self.pending_article.pk])
         response = self.client.delete(url)
         self.assertIn(response.status_code, (status.HTTP_403_FORBIDDEN, status.HTTP_404_NOT_FOUND))
 
     def test_journalist_can_delete_own_article(self):
         self.auth_as(self.other_journalist)
-        url = reverse('article-detail', args=[self.pending_article.pk])
+        url = reverse('api:article-detail', args=[self.pending_article.pk])
         response = self.client.delete(url)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
 
@@ -172,7 +172,7 @@ class ArticleApproveDeleteTests(BaseAPITestCase):
     @patch('news.signals._email_subscribers')
     def test_editor_can_approve_article(self, mock_email, mock_post):
         self.auth_as(self.editor)
-        url = reverse('article-approve', args=[self.pending_article.pk])
+        url = reverse('api:article-approve', args=[self.pending_article.pk])
         response = self.client.post(url)
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.pending_article.refresh_from_db()
@@ -182,7 +182,7 @@ class ArticleApproveDeleteTests(BaseAPITestCase):
 
     def test_reader_cannot_approve_article(self):
         self.auth_as(self.reader)
-        url = reverse('article-approve', args=[self.pending_article.pk])
+        url = reverse('api:article-approve', args=[self.pending_article.pk])
         response = self.client.post(url)
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
@@ -191,7 +191,7 @@ class NewsletterTests(BaseAPITestCase):
 
     def test_journalist_can_create_newsletter(self):
         self.auth_as(self.journalist)
-        response = self.client.post(reverse('newsletter-list'), {
+        response = self.client.post(reverse('api:newsletter-list'), {
             'title': 'Weekly Roundup',
             'description': 'Top stories.',
             'articles': [self.approved_article.pk],
@@ -203,10 +203,10 @@ class NewsletterTests(BaseAPITestCase):
 
     def test_reader_can_list_but_not_create_newsletter(self):
         self.auth_as(self.reader)
-        list_response = self.client.get(reverse('newsletter-list'))
+        list_response = self.client.get(reverse('api:newsletter-list'))
         self.assertEqual(list_response.status_code, status.HTTP_200_OK)
 
-        create_response = self.client.post(reverse('newsletter-list'), {
+        create_response = self.client.post(reverse('api:newsletter-list'), {
             'title': 'Should fail', 'description': 'x',
         })
         self.assertEqual(create_response.status_code, status.HTTP_403_FORBIDDEN)
@@ -240,7 +240,7 @@ class ApprovalSignalTests(BaseAPITestCase):
 
     def test_approved_log_endpoint_accepts_post_without_auth(self):
         """The signal's internal POST call has no user token."""
-        url = reverse('approved-article-log')
+        url = reverse('api:approved-article-log')
         response = self.client.post(url, {
             'article_id': self.approved_article.pk,
             'title': self.approved_article.title,
@@ -251,6 +251,6 @@ class ApprovalSignalTests(BaseAPITestCase):
         self.assertEqual(ApprovedArticleLog.objects.count(), 1)
 
     def test_approved_log_endpoint_requires_auth_for_get(self):
-        url = reverse('approved-article-log')
+        url = reverse('api:approved-article-log')
         response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
